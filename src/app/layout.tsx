@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   keywords: [...site.keywords],
-  applicationName: site.name,
+  applicationName: site.siteName,
   authors: [{ name: site.publisher.name, url: site.publisher.url }],
   creator: site.publisher.name,
   publisher: site.publisher.name,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website",
-    siteName: site.brandName,
+    siteName: site.siteName,
     locale: "en_US",
     url: SITE_URL,
     title: site.title,

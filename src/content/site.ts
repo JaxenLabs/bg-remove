@@ -15,6 +15,12 @@ export const site = {
    * everywhere (footer, <head>, structured data); no company name or email is shown.
    */
   brandName: "Background Remover by JaxScan",
+  /**
+   * The site name Google shows above search results (instead of the host,
+   * "Cloudflare"). Used word for word in the WebSite structured data,
+   * og:site_name and application-name.
+   */
+  siteName: "JaxScan",
   /** Where the site is served from (no trailing slash): its Cloudflare Pages address. */
   origin: "https://bgremove-free.pages.dev",
   /** The folder the site lives in on that origin ("" = the root). */

@@ -10,7 +10,7 @@ export const landingHref = (l: Landing) => `${site.basePath}/${l.slug}/`;
 
 /** One linked "@graph" node each for the website and the publisher (JaxScan), shared by every page. */
 const siteNodes = () => [
-  { "@type": "WebSite", "@id": `${SITE_URL}#website`, name: site.name, url: SITE_URL, publisher: { "@id": `${SITE_URL}#publisher` } },
+  { "@type": "WebSite", "@id": `${SITE_URL}#website`, name: site.siteName, alternateName: [site.brandName, site.name], url: SITE_URL, publisher: { "@id": `${SITE_URL}#publisher` } },
   { "@type": "Organization", "@id": `${SITE_URL}#publisher`, name: site.publisher.name, url: site.publisher.url, logo: abs(site.publisher.logoPath) },
 ];
 
@@ -104,7 +104,7 @@ export function landingMetadata(l: Landing): Metadata {
     description: l.description,
     keywords: l.keywords,
     alternates: { canonical: url },
-    openGraph: { type: "website", siteName: site.brandName, locale: "en_US", url, title: l.title, description: l.description, images: [shareImage] },
+    openGraph: { type: "website", siteName: site.siteName, locale: "en_US", url, title: l.title, description: l.description, images: [shareImage] },
     twitter: { card: "summary_large_image", title: l.title, description: l.description, images: [shareImage] },
   };
 }
