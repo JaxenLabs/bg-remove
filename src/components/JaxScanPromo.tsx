@@ -1,4 +1,5 @@
 import { jaxscan, postAction, showcase, sideCard } from "@/content/jaxscan";
+import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
 /** The JaxScan app icon (local copy of the Play Store icon). `eager` for the header logo, which is always on screen. */
@@ -39,16 +40,27 @@ export function PlayButton({ placement, label, className = "" }: { placement: st
 }
 
 /**
- * Wide screens only: a JaxScan card pinned in the empty space right of the
- * page, so the app stays in view while the visitor scrolls. It appears only
- * from 1480px wide, where that space (beside the 64rem-wide content) is wide
- * enough that the card never covers the page.
+ * Wide screens only: the column pinned in the empty space right of the page,
+ * so the app stays in view while the visitor scrolls. It appears only from
+ * 1480px wide, where that space (beside the 64rem-wide content) is wide
+ * enough that it never covers the page. JaxScan is always on top; anything
+ * passed as `children` (the smaller JaxBudget card) is stacked under it.
  */
+export function SideColumn({ children }: { children?: ReactNode }) {
+  return (
+    <div data-side-column className="fixed top-28 right-5 z-20 hidden w-[10.5rem] animate-rise flex-col gap-3 min-[1480px]:flex">
+      <JaxScanSideCard />
+      {children}
+    </div>
+  );
+}
+
+/** The JaxScan card at the top of the side column. */
 export function JaxScanSideCard() {
   return (
     <aside
       aria-label="JaxScan for Android"
-      className="fixed top-28 right-5 z-20 hidden w-[10.5rem] animate-rise rounded-3xl border border-border bg-bg/80 p-4 text-center shadow-[0_20px_60px_-24px_var(--shadow)] backdrop-blur-xl min-[1480px]:block"
+      className="rounded-3xl border border-border bg-bg/80 p-4 text-center shadow-[0_20px_60px_-24px_var(--shadow)] backdrop-blur-xl"
     >
       <a href={jaxscan.play("side_card")} target="_blank" rel="noopener" className="block">
         <JaxScanIcon size={80} eager className="mx-auto size-20 rounded-[1.25rem] shadow-lg shadow-accent/20" />

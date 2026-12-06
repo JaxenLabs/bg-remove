@@ -1,5 +1,6 @@
 import { jaxscan } from "@/content/jaxscan";
 import { site } from "@/content/site";
+import { JaxBudgetFooterLine } from "./JaxBudgetPromo";
 import { JaxScanIcon, PlayGlyph } from "./JaxScanPromo";
 
 /** Bottom of the page: what the tool is, the JaxScan app, copyright. */
@@ -34,6 +35,7 @@ export function SiteFooter() {
               Install
             </span>
           </a>
+          <JaxBudgetFooterLine />
         </div>
       </div>
       <p className="border-t border-border px-4 py-6 text-center text-xs text-muted">

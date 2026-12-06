@@ -39,7 +39,7 @@ export function StickyAppBanner() {
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 animate-rise border-t border-border bg-bg/90 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+    <div data-sticky-bar className="fixed inset-x-0 bottom-0 z-40 animate-rise border-t border-border bg-bg/90 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
       <div className="mx-auto flex max-w-2xl items-center gap-3">
         <JaxScanIcon size={44} className="size-11 rounded-xl" />
         <p className="min-w-0 flex-1 text-[0.8125rem] leading-snug">

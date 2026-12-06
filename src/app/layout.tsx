@@ -3,7 +3,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { JaxScanSideCard } from "@/components/JaxScanPromo";
+import { JaxBudgetSideCard } from "@/components/JaxBudgetPromo";
+import { SideColumn } from "@/components/JaxScanPromo";
 import { StickyAppBanner } from "@/components/StickyAppBanner";
 import { SITE_URL, site } from "@/content/site";
 import "./globals.css";
@@ -70,7 +71,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteFooter />
         {/* Room for the sticky JaxScan bar on phones and tablets */}
         <div className="h-20 lg:hidden" aria-hidden />
-        <JaxScanSideCard />
+        <SideColumn>
+          <JaxBudgetSideCard />
+        </SideColumn>
         <StickyAppBanner />
       </body>
     </html>
