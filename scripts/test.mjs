@@ -9,8 +9,9 @@
  * It also fails if the page sends any request carrying data, if a request
  * goes to any server other than this site, if the browser logs an error,
  * if JaxScan is not first (JaxBudget, its quiet second app, may only appear
- * as the side card under JaxScan and one footer line), or if the page shows
- * a company name or email.
+ * as the side card under JaxScan and as a card in the footer's "Try our other
+ * apps" section, the only place JaxFast and Smart Ummah appear), or if the
+ * page shows a company name or email.
  * Set CHROME_PATH to use a Chrome that is already installed.
  */
 import { createServer } from "node:http";
@@ -352,23 +353,24 @@ console.log("JaxScan result card, licence link");
 console.log("JaxScan first, JaxBudget quiet");
 {
   // A JaxBudget element is anything marked data-promo="jaxbudget". The page's
-  // own markup outside those (scripts aside, which carry the page data) must
-  // not name JaxBudget, a company or an email.
+  // own markup outside those and the "Try our other apps" section (scripts
+  // aside, which carry the page data) must not name JaxBudget, JaxFast or
+  // Smart Ummah; no page may show a company name or email.
   const promoAudit = () =>
     page.evaluate(() => {
       const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('[data-promo="jaxbudget"], script:not([type="application/ld+json"])').forEach((n) => n.remove());
+      clone.querySelectorAll('[data-promo="jaxbudget"], [data-section="other-apps"], script:not([type="application/ld+json"])').forEach((n) => n.remove());
       const rest = clone.outerHTML;
       const inside = (sel) => [...document.querySelectorAll(`${sel} a[href*="jaxbudget"]`)].length;
       const column = document.querySelector("[data-side-column]");
       const scanCard = column?.querySelector('[aria-label="JaxScan for Android"]');
       const budgetCard = column?.querySelector('[data-promo="jaxbudget"]');
       return {
-        leak: ["JaxBudget", "Jax Budget"].filter((t) => rest.includes(t)),
+        leak: ["JaxBudget", "Jax Budget", "JaxFast", "Smart Ummah"].filter((t) => rest.includes(t)),
         forbidden: ["Jaxen Labs", "@gmail.com"].filter((t) => document.documentElement.outerHTML.includes(t)),
         headerOrBar: inside("header") + inside("[data-sticky-bar]"),
         sideOrder: !!scanCard && !!budgetCard && !!(scanCard.compareDocumentPosition(budgetCard) & Node.DOCUMENT_POSITION_FOLLOWING),
-        promos: [...document.querySelectorAll('[data-promo="jaxbudget"]')].map((n) => (n.closest("[data-side-column]") ? "side" : n.closest("footer") ? "footer" : "other")),
+        promos: [...document.querySelectorAll('[data-promo="jaxbudget"]')].map((n) => (n.closest("[data-side-column]") ? "side" : n.closest('[data-section="other-apps"]') ? "other-apps" : "other")),
         pricing: [...document.querySelectorAll('[data-promo="jaxbudget"]')].map((n) => n.textContent).join(" ").match(/\b(free|pro|premium|trial|unlimited|limits?)\b/gi) ?? [],
       };
     });
@@ -377,18 +379,19 @@ console.log("JaxScan first, JaxBudget quiet");
     const links = await playLinks();
     const scanLinks = links.filter((h) => h.includes("id=com.jaxenlabs.scanai"));
     const budgetLinks = links.filter((h) => h.includes("id=com.jaxenlabs.jaxbudget"));
+    const otherLinks = links.filter((h) => h.includes("id=com.jaxenlabs.jaxfit") || h.includes("id=com.jaxenlabs.smartummah"));
     check(
-      scanLinks.length >= 3 && scanLinks.every((h) => h.includes(UTM)) && budgetLinks.length >= 1 && budgetLinks.every((h) => h.includes(UTM) && h.includes("utm_content%3Djaxbudget_")) && scanLinks.length + budgetLinks.length === links.length,
-      `${where}: ${scanLinks.length} JaxScan + ${budgetLinks.length} JaxBudget Play links, each with its referrer`,
+      scanLinks.length >= 3 && scanLinks.every((h) => h.includes(UTM)) && budgetLinks.length >= 2 && budgetLinks.every((h) => h.includes(UTM) && (h.includes("utm_content%3Djaxbudget_") || h.includes("utm_content%3Dfooter_apps_jaxbudget"))) && otherLinks.length === 2 && otherLinks.every((h) => h.includes(UTM) && h.includes("utm_content%3Dfooter_apps_")) && scanLinks.length + budgetLinks.length + otherLinks.length === links.length,
+      `${where}: ${scanLinks.length} JaxScan + ${budgetLinks.length} JaxBudget + ${otherLinks.length} other-app Play links, each with its referrer`,
     );
   };
   const checkPage = async (where) => {
     const a = await promoAudit();
-    check(a.leak.length === 0 && a.forbidden.length === 0, `${where}: JaxBudget named only in its own elements; no company name or email`);
+    check(a.leak.length === 0 && a.forbidden.length === 0, `${where}: other apps named only in their own elements; no company name or email`);
     check(a.pricing.length === 0, `${where}: JaxBudget copy names no pricing (${a.pricing.join(", ") || "none"})`);
     check(a.headerOrBar === 0, `${where}: no JaxBudget in the header or sticky bar`);
     check(a.sideOrder, `${where}: side column has JaxScan on top, JaxBudget under it`);
-    check(a.promos.length === 2 && a.promos.includes("side") && a.promos.includes("footer"), `${where}: JaxBudget only as side card + footer line (no post-result card): ${a.promos.join(", ")}`);
+    check(a.promos.length === 2 && a.promos.includes("side") && a.promos.includes("other-apps"), `${where}: JaxBudget only as side card + its other-apps card (no post-result card): ${a.promos.join(", ")}`);
   };
 
   // Every page in the sitemap.
@@ -415,6 +418,67 @@ console.log("JaxScan first, JaxBudget quiet");
   });
   check(boxes.scanH > 0 && boxes.budgetH > 0 && boxes.budgetH < boxes.scanH && boxes.scanTop < boxes.budgetTop && boxes.budgetBottom <= 900, `1480x900: JaxBudget card (${Math.round(boxes.budgetH)}px) under the bigger JaxScan card, ends at ${Math.round(boxes.budgetBottom)}px`);
   await page.setViewportSize(before);
+}
+
+console.log("Try our other apps");
+{
+  // The footer section: 3 cards in this order, each to its Play listing with
+  // this site's referrer; the icons load; the JaxScan links stay as they were.
+  const WANT = [
+    ["jaxfast", "JaxFast", "com.jaxenlabs.jaxfit"],
+    ["jaxbudget", "JaxBudget", "com.jaxenlabs.jaxbudget"],
+    ["smartummah", "Smart Ummah", "com.jaxenlabs.smartummah"],
+  ];
+  const sitemapXml = await readFile(join(OUT, "sitemap.xml"), "utf8");
+  const other = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname).find((p) => p !== `${BASE}/`);
+  for (const path of [`${BASE}/`, other]) {
+    await page.goto(`${origin}${path}`);
+    const s = await page.evaluate(() => {
+      const section = document.querySelector('footer [data-section="other-apps"]');
+      const copyright = [...document.querySelectorAll("footer p")].at(-1);
+      return {
+        count: document.querySelectorAll('[data-section="other-apps"]').length,
+        heading: section?.querySelector("h2")?.textContent.trim(),
+        aboveCopyright: !!section && !!(section.compareDocumentPosition(copyright) & Node.DOCUMENT_POSITION_FOLLOWING),
+        cards: [...(section?.querySelectorAll("[data-app]") ?? [])].map((a) => ({
+          app: a.dataset.app,
+          href: a.href,
+          label: a.getAttribute("aria-label"),
+          newTab: a.target === "_blank" && a.rel.includes("noopener"),
+          promo: a.dataset.promo ?? null,
+          icon: a.querySelector("img")?.src,
+          text: a.textContent,
+          badge: (() => { const r = a.querySelector("svg")?.closest("span")?.getBoundingClientRect(); return !!r && r.width > 100 && r.height >= 40; })(),
+        })),
+        scanLinks: [...document.querySelectorAll('a[href*="id=com.jaxenlabs.scanai"]')].map((a) => ({ href: a.href, inSection: !!a.closest('[data-section="other-apps"]') })),
+      };
+    });
+    check(s.count === 1 && s.heading === "Try our other apps" && s.aboveCopyright, `${path}: "Try our other apps" section in the footer, above the copyright line`);
+    check(
+      s.cards.length === 3 &&
+        s.cards.every((c, i) => {
+          const [key, name, id] = WANT[i];
+          const url = new URL(c.href);
+          return (
+            c.app === key &&
+            url.searchParams.get("id") === id &&
+            url.searchParams.get("referrer") === `${decodeURIComponent(UTM)}&utm_medium=web&utm_content=footer_apps_${key}` &&
+            c.label === `Get ${name} on Google Play` &&
+            c.newTab &&
+            c.text.includes(name) &&
+            c.text.includes("GET IT ON") && c.text.includes("Google Play") && c.badge &&
+            (c.promo === "jaxbudget") === (key === "jaxbudget")
+          );
+        }),
+      `${path}: 3 cards in order (${s.cards.map((c) => c.app).join(", ")}), right Play ids, footer_apps_<app> referrers, new tab`,
+    );
+    const statuses = await Promise.all(s.cards.map((c) => page.request.get(c.icon).then((r) => r.status())));
+    check(statuses.length === 3 && statuses.every((x) => x === 200), `${path}: app icons load (${statuses.join(", ")})`);
+    check(
+      s.scanLinks.length >= 2 && s.scanLinks.every((l) => !l.inSection && l.href.includes(UTM) && !l.href.includes("footer_apps")),
+      `${path}: JaxScan links unchanged (${s.scanLinks.length}, none in the section)`,
+    );
+  }
 }
 
 await browser.close();

@@ -1,9 +1,9 @@
 import { jaxscan } from "@/content/jaxscan";
 import { site } from "@/content/site";
-import { JaxBudgetFooterLine } from "./JaxBudgetPromo";
+import { OtherApps } from "./OtherApps";
 import { JaxScanIcon, PlayGlyph } from "./JaxScanPromo";
 
-/** Bottom of the page: what the tool is, the JaxScan app, copyright. */
+/** Bottom of the page: what the tool is, the JaxScan app, our other apps, copyright. */
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border">
@@ -35,9 +35,9 @@ export function SiteFooter() {
               Install
             </span>
           </a>
-          <JaxBudgetFooterLine />
         </div>
       </div>
+      <OtherApps />
       <p className="border-t border-border px-4 py-6 text-center text-xs text-muted">
         © {new Date().getFullYear()} JaxScan. Files are processed on your device and never uploaded. ·{" "}
         <a href={site.sourceCode} className="underline hover:text-accent">

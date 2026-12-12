@@ -1,4 +1,4 @@
-import { budgetEyebrow, budgetFooterLine, budgetSideCard, jaxbudget } from "@/content/jaxbudget";
+import { budgetEyebrow, budgetSideCard, jaxbudget } from "@/content/jaxbudget";
 import { PlayGlyph } from "./JaxScanPromo";
 
 /**
@@ -41,21 +41,5 @@ export function JaxBudgetSideCard() {
         {budgetSideCard.cta}
       </a>
     </aside>
-  );
-}
-
-/** One quiet line under the JaxScan card in the footer. */
-export function JaxBudgetFooterLine() {
-  return (
-    <p data-promo="jaxbudget" className="mt-3 flex max-w-sm items-center gap-2 text-xs leading-snug text-muted">
-      <JaxBudgetIcon size={20} className="size-5 rounded-md" />
-      <span className="min-w-0">
-        <span className="font-semibold">{budgetEyebrow}:</span>{" "}
-        {budgetFooterLine.text}{" "}
-        <a href={jaxbudget.play("footer")} target="_blank" rel="noopener" className="font-semibold whitespace-nowrap text-text underline decoration-border underline-offset-2 hover:text-accent">
-          {budgetFooterLine.cta}
-        </a>
-      </span>
-    </p>
   );
 }

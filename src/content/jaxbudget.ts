@@ -18,7 +18,7 @@ export const jaxbudget = {
   /**
    * Google Play link with an install referrer, built like `jaxscan.play`, so
    * the Play Console shows which site (`utm_source`) and which spot
-   * (`utm_content`: jaxbudget_side_card, jaxbudget_footer) brought the install.
+   * (`utm_content`: jaxbudget_side_card) brought the install.
    */
   play: (placement: string) => {
     const referrer = encodeURIComponent(`utm_source=${site.utmSource}&utm_medium=web&utm_content=jaxbudget_${placement}`);
@@ -33,11 +33,5 @@ export const budgetEyebrow = "From the JaxScan team";
 export const budgetSideCard = {
   title: "Know where every taka, dollar and pound goes.",
   text: "Budgets and bill reminders. Private: no bank login, no ads.",
-  cta: "Get JaxBudget",
-};
-
-/** One line under the JaxScan card in the footer. */
-export const budgetFooterLine = {
-  text: "JaxBudget, scan a receipt or say what you spent.",
   cta: "Get JaxBudget",
 };
