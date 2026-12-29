@@ -35,7 +35,17 @@ export interface Landing {
   howToTitle: string;
   steps: { title: string; text: string }[];
   faq: { q: string; a: string }[];
+  /** What people usually do next, on our own resizer site: a full address, shown as cards under the steps. */
+  next?: { href: string; label: string; blurb: string }[];
 }
+
+const RESIZER = "https://image-resizer-kb.pages.dev";
+/** The sizes that ID, visa and job forms ask for after the background is done. */
+const photoSizes = [
+  { href: `${RESIZER}/resize-image-to-300x300/`, label: "Resize photo to 300 × 300", blurb: "The square photo many online job forms ask for" },
+  { href: `${RESIZER}/passport-size-photo/`, label: "Passport size photo", blurb: "Crop to 35 × 45 mm" },
+  { href: `${RESIZER}/resize-image-to-100kb/`, label: "Resize image to 100 KB", blurb: "Get the file under your form's limit" },
+];
 
 const privacyQ = {
   q: "Is my image uploaded anywhere?",
@@ -156,6 +166,49 @@ export const LANDINGS: Landing[] = [
       },
       privacyQ,
     ],
+    next: photoSizes,
+  },
+  {
+    slug: "blue-background-photo",
+    title: "Blue Background Photo Maker – Passport & ID Photo Free",
+    description:
+      "Change a photo background to blue for ID cards, visas and forms. Pick passport blue, light blue or an exact shade. Free, no signup, nothing is uploaded.",
+    h1: "Blue Background Photo Maker",
+    h1Sub: "For ID, Visa & Form Photos",
+    intro:
+      "Some ID cards, visas, schools and offices ask for a photo on a blue background instead of white. Take a photo against any wall, add it here and the AI replaces the wall with an even blue. Switch to light blue or your form's exact shade in one tap.",
+    linkText: "Blue background photo",
+    blurb: "Passport blue or light blue for ID photos",
+    keywords: ["blue background photo", "passport photo blue background", "change photo background to blue", "blue background passport size photo", "light blue background photo", "id photo blue background"],
+    background: "#2563eb",
+    prompt: { title: "Choose a photo for a blue background", hint: "JPG, PNG or WebP. The background is replaced with blue and saved as a JPG. Drop, paste or tap to pick." },
+    howToTitle: "How to Change a Photo Background to Blue",
+    steps: [
+      { title: "Check which blue you need", text: "Read your form first. Some ask for light blue, some for a darker blue, and many only accept white." },
+      { title: "Add your photo", text: "Use a front-facing photo in even light. Clothes that aren't blue stand out best from the new background." },
+      { title: "Set the shade", text: "Passport blue is already chosen. Tap Light blue, or use Custom colour to match an exact shade." },
+      { title: "Download and resize", text: "Save the full-size JPG, then crop it to the size and KB limit on your form." },
+    ],
+    faq: [
+      {
+        q: "How do I change my photo background to blue?",
+        a: "Add the photo here. The AI removes the old background and Passport blue is already selected, so tap Download JPG to save the photo on a blue background.",
+      },
+      {
+        q: "Which blue should I use for an ID photo?",
+        a: "There is no single official blue: it depends on who is asking. If your form gives a colour code, enter it with Custom colour. If it only says light blue, tap Light blue.",
+      },
+      {
+        q: "Does a passport photo need a blue or a white background?",
+        a: "It depends on the country and the form. Many passports, including Bangladesh's, ask for plain white, so check the official instructions before you choose blue.",
+      },
+      {
+        q: "Will a blue shirt be a problem?",
+        a: "The cutout itself still works, but blue clothes can blend into a blue background in the finished photo. Wear a different colour if you can.",
+      },
+      privacyQ,
+    ],
+    next: photoSizes,
   },
   {
     slug: "remove-background-from-signature",
@@ -194,6 +247,10 @@ export const LANDINGS: Landing[] = [
         a: "Insert the PNG as a picture in Word, Google Docs or your PDF editor and place it on the signature line. Because the background is transparent, it sits on the page without a white box.",
       },
       privacyQ,
+    ],
+    next: [
+      { href: `${RESIZER}/signature-resize-300x80/`, label: "Resize signature to 300 × 80", blurb: "The size many online job forms ask for" },
+      { href: `${RESIZER}/resize-image-to-20kb/`, label: "Resize image to 20 KB", blurb: "For forms with a small file limit" },
     ],
   },
   {
@@ -322,6 +379,8 @@ export const popularTools = {
 /** Section headings on each landing page, and the link back home in its "Related" list. */
 export const landingText = {
   faqTitle: (l: Landing) => `${l.linkText}: Questions & Answers`,
+  nextEyebrow: "Next step",
+  nextTitle: "Resize It for Your Form",
   relatedEyebrow: "Related",
   relatedTitle: "More Background Tools",
   home: { label: "Background remover home", blurb: "Transparent, white or blue, all in one place" },
