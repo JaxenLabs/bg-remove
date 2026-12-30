@@ -332,16 +332,16 @@ export const LANDINGS: Landing[] = [
   },
   {
     slug: "remove-background-from-logo",
-    title: "Remove Background from Logo – Free Transparent PNG Logo",
+    title: "Remove Background from Logo PNG Free – Logo BG Remover",
     description:
-      "Remove the background from a logo and get a transparent PNG for websites, slides, merch and videos. Free, full resolution, processed on your device.",
+      "Free logo background remover: take the white or coloured box off a PNG or JPG logo and download a transparent PNG. No signup, nothing is uploaded.",
     h1: "Remove Background from Logo",
-    h1Sub: "Transparent PNG in Seconds",
+    h1Sub: "Free Transparent PNG, No Signup",
     intro:
-      "Got a logo on a white or coloured box? Add it here and the AI removes the background so the logo can sit on any website header, slide, video or T-shirt design. You get a full-resolution transparent PNG.",
+      "Got a PNG or JPG logo stuck on a white or coloured box? Add it here and the AI removes the background, so the logo can sit on a website header, slide, video or T-shirt. You get a full-resolution transparent PNG.",
     linkText: "Remove background from logo",
     blurb: "Logos without the white box, as transparent PNG",
-    keywords: ["remove background from logo", "logo background remover", "transparent logo maker", "make logo transparent", "logo png transparent", "remove white background from logo"],
+    keywords: ["remove background from logo", "logo background remover", "remove background from png logo", "remove background from logo free", "logo bg remover", "make logo transparent", "remove white background from logo"],
     background: "transparent",
     prompt: { title: "Choose a logo", hint: "JPG, PNG or WebP, the larger the better. You get a transparent PNG. Drop, paste (Ctrl+V) or tap to pick." },
     howToTitle: "How to Make a Logo Transparent",
@@ -354,6 +354,18 @@ export const LANDINGS: Landing[] = [
       {
         q: "How do I make my logo background transparent?",
         a: "Add the logo image here. The AI removes the background and Transparent is already selected, so tap Download PNG to get the logo with a see-through background at the same size.",
+      },
+      {
+        q: "My logo is already a PNG. Why does it still have a white background?",
+        a: "PNG files can be transparent, but they don't have to be: many logos are saved with the white box as part of the picture. Add the PNG here to cut the logo out, then download the new PNG.",
+      },
+      {
+        q: "Will white parts inside my logo stay?",
+        a: "Usually, when they are part of the main shape, but the AI can get small details wrong. Drag the before and after slider and look closely at letters and thin lines before you download. If something is missing, try a larger image.",
+      },
+      {
+        q: "Is the logo background remover free?",
+        a: "Yes. There is no signup, watermark or limit on the number of logos, and the PNG keeps the full size of the image you add.",
       },
       {
         q: "What logos work best?",
