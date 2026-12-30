@@ -217,6 +217,7 @@ const LANDINGS = {
   "remove-background-from-image": { prompt: "Choose an image", pressed: "Transparent" },
   "transparent-background": { prompt: "Choose a photo to make transparent", pressed: "Transparent" },
   "white-background-photo": { prompt: "Choose a photo for a white background", pressed: "White" },
+  "blue-background-photo": { prompt: "Choose a photo for a blue background", pressed: "Passport blue" },
   "remove-background-from-signature": { prompt: "Choose a signature photo", pressed: "Transparent" },
   "product-photo-background-remover": { prompt: "Choose a product photo", pressed: "White" },
   "change-background-color": { prompt: "Choose a photo to recolour", pressed: "Custom colour" },

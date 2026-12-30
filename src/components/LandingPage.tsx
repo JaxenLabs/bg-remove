@@ -40,6 +40,13 @@ export function LandingPage({ landing: l }: { landing: Landing }) {
           <Steps items={l.steps} columns={l.steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"} />
         </section>
 
+        {l.next && (
+          <section id="next" aria-labelledby="next-title">
+            <SectionTitle id="next-title" eyebrow={landingText.nextEyebrow} title={landingText.nextTitle} />
+            <PageLinks links={l.next} />
+          </section>
+        )}
+
         <section id="faq" aria-labelledby="faq-title">
           <SectionTitle id="faq-title" eyebrow="FAQ" title={landingText.faqTitle(l)} />
           <div className="mt-8">
